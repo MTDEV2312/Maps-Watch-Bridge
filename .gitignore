@@ -1,0 +1,36 @@
+# Build outputs and local signing keys
+maps-watch-bridge/build/
+maps-watch-bridge/debug.keystore
+*.apk
+*.ap_
+*.dex
+*.class
+*.keystore
+*.jks
+
+# Environment and secrets
+.env
+.env.*
+credentials.json
+secrets.yml
+*.pem
+*.key
+id_rsa*
+
+# Local IDE / MCP / machine configs
+.mcp.json
+mcp_config.json
+*mcp*.json
+.agents/mcp_config.json
+.claude/
+claude_desktop_config.json
+*.local.json
+local.settings.json
+.vscode/settings.json
+.idea/
+
+# Python / OS artifacts
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
