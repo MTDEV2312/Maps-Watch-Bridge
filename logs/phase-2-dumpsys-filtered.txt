@@ -1,0 +1,73 @@
+# Registros filtrados y anonimizados — Fase 2
+# Dispositivo: HONOR X6b (JDY-LX3P) | Android 16 (API 36) | MagicOS 10.0.0
+
+=== SETTINGS (notification listeners) ===
+enabled_notification_listeners=com.google.android.projection.gearhead/com.google.android.gearhead.notifications.SharedNotificationListenerManager$ListenerService:com.xiaomi.wearable/com.xiaomi.wearable.home.devices.ble.sync.NotifySyncService
+enabled_notification_assistant=null
+
+=== DUMPSYS COMPANIONDEVICE (filtrado com.xiaomi.wearable) ===
+Association{mId=8, mUserId=0, mPackageName='com.xiaomi.wearable', mDeviceMacAddress=<WATCH_MAC_REDACTED>, mDisplayName='Redmi Watch 5 Active 566C', mDeviceProfile='null', mSelfManaged=false, mNotifyOnDeviceNearby=true, mRevoked=false, mPending=false}
+Connected Bluetooth Devices:
+  id=8, addr=<WATCH_MAC_REDACTED>, pkg=u0/com.xiaomi.wearable
+Companion Device Application Controller:
+  <u0, com.xiaomi.wearable>, isPrimary=true
+
+=== DUMPSYS NOTIFICATION (Notification Listeners & Active Records target) ===
+Live listeners:
+  ComponentInfo{com.xiaomi.wearable/com.xiaomi.wearable.home.devices.ble.sync.NotifySyncService} (user 0): android.service.notification.INotificationListener$Stub$Proxy@cb6ef8d
+NotificationAssistant:
+  ComponentInfo{com.android.systemui/com.android.systemui.statusbar.notification.nas.HnNotificationAssistant} (user 0)
+Active NotificationRecord for target packages (sin navegación activa):
+  NotificationRecord(pkg=com.xiaomi.wearable user=UserHandle{0} id=1001 tag=null importance=2 flags=ONGOING_EVENT|NO_CLEAR|FOREGROUND_SERVICE groupKey=com.mi.health vis=PRIVATE)
+  (com.google.android.apps.maps: 0 notificaciones activas en reposo; numEnqueuedByApp=40 histórico)
+
+=== DUMPSYS NOTIFICATION (Channels com.google.android.apps.maps, uid 10145) ===
+AppSettings: com.google.android.apps.maps (10145) importance=DEFAULT userSet=true
+  Delegate: com.google.android.gms (10041) enabled=true
+  - 1_foreground_1 (mName=Nav..., mImportance=4, mOriginalImp=3, mUserLockedFields=4, mUserVisibleTaskShown=true, mSound=null, mVibrationEnabled=false)
+  - 1_2 (mName=Act..., mImportance=4, mOriginalImp=4, mUserLockedFields=4, mUserVisibleTaskShown=true, mSound=null, mVibrationEnabled=false)
+  - 1550 (mName=Rut..., mImportance=4, mOriginalImp=2, mUserLockedFields=4, mSound=null, mVibrationEnabled=false)
+  - 1552 (mName=Trá..., mImportance=2, mOriginalImp=2, mUserLockedFields=4, mSound=null, mVibrationEnabled=false)
+  - 889011378_HIGH (mImportance=4), 889011378_DEFAULT (mImportance=4, mOriginalImp=3), 889011378_LOW (mImportance=4, mOriginalImp=2)
+  - 611505358_HIGH (mImportance=4), 611505358_LOW (mImportance=2)
+  - ChannelGroup: NAVIGATION (mName=Funciones de los mapas, mBlocked=false)
+
+=== DUMPSYS NOTIFICATION (Channels com.xiaomi.wearable, uid 10303) ===
+AppSettings: com.xiaomi.wearable (10303) importance=DEFAULT userSet=true
+  - com.xiaomi.wearable-findphone (mImportance=3)
+  - com.xiaomi.wearable-keepaliveservice (mImportance=2, mUserVisibleTaskShown=true)
+  - com.xiaomi.wearable-location (mImportance=4, mUserVisibleTaskShown=true)
+  - channel1 (mImportance=3)
+
+=== APPOPS & STANDBY & HIBERNATION ===
+standby_wearable=10 (ACTIVE) | hib_wearable=false | pid_wearable=18406 (+12354 :device, +18573 :persistent)
+standby_maps=40 (RARE) | hib_maps=false | pid_maps=(inactivo sin navegación)
+dumpsys deviceidle whitelist (total=66): com.xiaomi.wearable=AUSENTE, com.google.android.apps.maps=AUSENTE
+appops com.xiaomi.wearable:
+  RUN_IN_BACKGROUND=allow (default), RUN_ANY_IN_BACKGROUND=allow (default)
+  POST_NOTIFICATION=allow (default), START_FOREGROUND=allow (running)
+  BLUETOOTH_SCAN=allow, BLUETOOTH_CONNECT=allow, FINE_LOCATION=allow
+  RAPID_CLEAR_NOTIFICATIONS_BY_LISTENER=allow
+  RECEIVE_SENSITIVE_NOTIFICATIONS=ignore (rejectTime=+5d21h23m54s)
+appops com.google.android.apps.maps:
+  RUN_IN_BACKGROUND=allow (default), RUN_ANY_IN_BACKGROUND=allow (default)
+  POST_NOTIFICATION=allow (default), START_FOREGROUND=allow
+  POST_PROMOTED_NOTIFICATIONS=ignore (mode default; rejectTime=+5d6h51m58s)
+  COARSE_LOCATION=foreground/allow, FINE_LOCATION=foreground/allow
+
+=== MI FITNESS SERVICES & PROCESSES ===
+Process 12354:com.xiaomi.wearable:device/u0a303 -> cur=FGS cached=false
+  - KeepAliveService (isForeground=true foregroundId=1001 types=0x00000018 [LOCATION|CONNECTED_DEVICE])
+  - NotifySyncService (NotificationListenerService, c:android, CR FGS !PRCP, tempAllowListReason: SYSTEM_ALLOW_LISTED)
+  - WearableXmsService, WeatherLocationService, MultiInstanceInvalidationService
+Process 18573:com.xiaomi.wearable:persistent/u0a303 -> cur=IMPF cached=false
+  - WearCompanionDeviceService (bound by system 2387:system/1000)
+  - WearProxyService
+Process 18406:com.xiaomi.wearable/u0a303 -> cur=SVC cached=false
+
+=== MAGICOS POWERGENIUS (ApplistMgr / AppManager) ===
+mNeverOptimizeApps: [com.xiaomi.wearable, ...]
+mStandbyProtectedApps: [..., com.xiaomi.wearable, ...]
+mSmartOptimizeApps / mStandbyUnprotectedApps: incluye com.google.android.apps.maps
+PG AppManager: mUnallowedHighPowerNotification=[], KeepAliveService serviceType=24 fgRunning=122018ms bgRunning=1317291ms
+mPowerSaveMode / mLightDeviceIdleMode / mDeviceIdleMode: false (power_saving_on=0, deep=INACTIVE, light=INACTIVE)

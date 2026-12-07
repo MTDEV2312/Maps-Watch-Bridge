@@ -1,0 +1,50 @@
+# Registros filtrados y anonimizados — Fase 4 (Xiaomi Mi Fitness)
+# Dispositivo: HONOR X6b (JDY-LX3P) | Android 16 (API 36) | MagicOS 10.0.0
+
+=== PROCESOS VIVOS DURANTE NAVEGACIÓN ===
+12354  1198 u0_a303      S 118976 com.xiaomi.wearable:device
+15141  1198 u0_a145      S 279108 com.google.android.apps.maps
+18406  1198 u0_a303      S 170408 com.xiaomi.wearable
+18573  1198 u0_a303      S  77000 com.xiaomi.wearable:persistent
+
+=== ESTADO DEL LISTENER (dumpsys notification) ===
+Allowed/Live: ComponentInfo{com.xiaomi.wearable/com.xiaomi.wearable.home.devices.ble.sync.NotifySyncService} (user 0)
+Snoozed notification listeners (1): solo gearhead (NotifySyncService NO pospuesto)
+mListenerHints: 0
+mListenersDisablingEffects: ()
+SERVICE com.xiaomi.wearable/.home.devices.ble.sync.NotifySyncService pid=12354 user=0
+SERVICE com.xiaomi.wearable/com.xiaomi.fitness.keep_alive.KeepAliveService pid=12354 user=0
+
+=== CRASH / DROPBOX ===
+logcat -b crash (xiaomi|wearable|NotifySync): 0 coincidencias
+dumpsys dropbox (xiaomi.wearable): 0 coincidencias
+
+=== LOGCAT MAIN ACROSS ALL MI FITNESS PIDS (12354, 18406, 18573) ===
+TOTAL_PARSED_LINES: 12 (solo nivel E/ emitido por compilación release)
+TOP TAGS:
+  6  E/CallTaskDispatcher_12354_12810
+  4  E/NotifySyncService_12354_12810
+  1  E/CallTaskDispatcher_12354_12354
+  1  E/CallTaskDispatcher_12354_17417
+
+Líneas capturadas (cronológicas):
+12-07 14:31:54.660 E/CallTaskDispatcher_12354_12354(12354): enqueue: call type = 18, id = 1
+12-07 14:33:25.253 E/NotifySyncService_12354_12810(12354): getNotificationActions notification actions is null
+12-07 14:33:25.372 E/CallTaskDispatcher_12354_12810(12354): enqueue: call type = 7, id = 1
+12-07 14:33:34.860 E/NotifySyncService_12354_12810(12354): getNotificationActions notification actions is null
+12-07 14:33:34.963 E/CallTaskDispatcher_12354_12810(12354): enqueue: call type = 7, id = 1
+12-07 14:33:47.939 E/NotifySyncService_12354_12810(12354): getNotificationActions notification actions is null
+12-07 14:33:48.043 E/CallTaskDispatcher_12354_12810(12354): enqueue: call type = 7, id = 1
+12-07 14:34:29.280 E/CallTaskDispatcher_12354_12810(12354): enqueue: call type = 7, id = 0
+12-07 14:36:15.846 E/CallTaskDispatcher_12354_12810(12354): enqueue: call type = 7, id = 0
+12-07 14:36:16.308 E/CallTaskDispatcher_12354_17417(12354): enqueue: call type = 7, id = 15
+12-07 14:38:22.129 E/NotifySyncService_12354_12810(12354): getNotificationActions notification actions is null
+12-07 14:38:22.249 E/CallTaskDispatcher_12354_12810(12354): enqueue: call type = 7, id = 1
+
+=== VENTANA DE CORRELACIÓN 10s (14:38:47.000 -> 14:38:58.000) ===
+Maps T=0s (14:38:47): id=409913646, mUpdateTimeMs=1796672186271, numEnqueuedByApp=87, numPostedByApp=3, numUpdatedByApp=84
+Maps T=10s (14:38:58): id=409913646, mUpdateTimeMs=1796672186271, numEnqueuedByApp=87, numPostedByApp=3, numUpdatedByApp=84
+Mi Fitness logcat (PIDs 12354, 18406, 18573) en 14:38:47-14:38:58: 0 líneas de aplicación
+Diferencia acumulada desde Fase 3 T=6s (14:33:16) hasta 14:38:47:
+  Google Maps numUpdatedByApp: 59 -> 84 (+25 actualizaciones sobre el mismo id=409913646, numPostedByApp=3 sin cambios)
+  Mi Fitness NotifySyncService: solo 4 eventos getNotificationActions + CallTaskDispatcher(type=7,id=1) en toda esa franja

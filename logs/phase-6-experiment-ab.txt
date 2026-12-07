@@ -1,0 +1,67 @@
+# Evidencia filtrada y anonimizada — Fase 6 (Experimento controlado: Escenario A vs. Escenario B)
+# Dispositivo: HONOR X6b (JDY-LX3P) | Android 16 (API 36) | MagicOS 10.0.0
+
+=== LÍNEA BASE PREVIA AL ESCENARIO A (14:45:29.000) ===
+pid_wearable:device=12354
+Maps: id=409913646 activo (sesión previa), numEnqueuedByApp=117, numPostedByApp=3, numUpdatedByApp=114, numRemovedByApp=2
+
+=== ESCENARIO A: WHATSAPP (notificación convencional, ventana 14:45:29 -> 14:51:15) ===
+NotificationRecord WhatsApp (id=1, sin texto ni identificadores privados):
+  - Summary: flags=GROUP_SUMMARY, category=msg, template=Notification$InboxStyle, mSensitiveContent=false
+  - Mensaje/Sticker: flags=ONLY_ALERT_ONCE (SIN ONGOING_EVENT, SIN FOREGROUND_SERVICE, SIN LOCAL_ONLY)
+    contentView=null, bigContentView=null, template=Notification$MessagingStyle, mSensitiveContent=false
+    android.title=String [length=2..8], android.text=String [length=4..18]
+    mCreationTimeMs=1796672888753 (14:48:08.753 -05:00)
+    mUpdateTimeMs=1796672893227   (14:48:13.227 -05:00, actualización sobre el mismo id=1)
+
+Mi Fitness logcat (PID 12354) en Escenario A:
+  12-07 14:48:09.332 E/CallTaskDispatcher_12354_12810(12354): enqueue: call type = 7, id = 0
+  12-07 14:48:10.220 E/NotifySyncService_12354_12810(12354): getNotificationActions notification actions is null
+  12-07 14:48:10.324 E/CallTaskDispatcher_12354_12810(12354): enqueue: call type = 7, id = 0
+  12-07 14:48:10.328 E/CallTaskDispatcher_12354_12810(12354): enqueue: call type = 7, id = 1
+
+Bluetooth ACL (shim::btm, <WATCH_MAC_566C_MASKED>):
+  12-07 14:48:09.338 ACL Power mode change: sniff[0x02] ==> active[0x00] (+6 ms respecto a 14:48:09.332)
+  12-07 14:48:15.347 ACL Power mode change: active[0x00] ==> sniff[0x02]
+Resultado físico en Redmi Watch 5 Active:
+  Recibió y mostró el mensaje de texto y el texto sustituto del sticker ("se envió un sticker"); caracteres/emojis no soportados se mostraron como recuadro vacío.
+
+=== LÍNEA BASE PREVIA AL ESCENARIO B (14:51:15.000) ===
+Maps: MAPS_ACTIVE_RECORDS=0, numEnqueuedByApp=143, numPostedByApp=3, numUpdatedByApp=140, numRemovedByApp=3
+
+=== ESCENARIO B: GOOGLE MAPS (nueva navegación desde cero, ventana 14:51:15 -> 14:55:19) ===
+NotificationRecord Google Maps (id=409913646, nuevo post):
+  flags=ONGOING_EVENT|ONLY_ALERT_ONCE|NO_CLEAR|FOREGROUND_SERVICE|LOCAL_ONLY
+  originalFlags=ONGOING_EVENT|ONLY_ALERT_ONCE|FOREGROUND_SERVICE|LOCAL_ONLY
+  category=navigation, importance=4 (HIGH), vis=1 (PUBLIC), mSensitiveContent=false
+  contentView=null, bigContentView=com.google.android.apps.maps/0x7f0e0113 (60984 bytes): android.widget.RemoteViews
+  android.contains.customView=Boolean (true)
+  extras: android.title=String [length=38], android.text=String [length=41]
+  mCreationTimeMs=1796673181744 --> 2026-12-07 14:53:01.744 -05:00 (instante exacto del nuevo post)
+  mUpdateTimeMs=1796673314606   --> 2026-12-07 14:55:14.606 -05:00 (y actualización en curso a 14:55:15.897)
+AggregatedStats:
+  numEnqueuedByApp=238 (+95 vs 143)
+  numPostedByApp=4     (+1 nuevo post vs 3)
+  numUpdatedByApp=233  (+93 actualizaciones vs 140)
+  numRemovedByApp=3    (sin cambio)
+
+Mi Fitness logcat (PID 12354) alrededor del instante exacto de creación (14:53:01.744) y fin de captura (14:55:19):
+  12-07 14:52:59.437 E/CallTaskDispatcher_12354_12810(12354): enqueue: call type = 7, id = 0  (2.3 s ANTES de Maps)
+  [14:53:01.744 -05:00: Google Maps crea la nueva notificación id=409913646 -> SIN evento NotifySyncService ni CallTaskDispatcher]
+  12-07 14:53:03.594 E/CallTaskDispatcher_12354_12810(12354): enqueue: call type = 7, id = 0
+  12-07 14:53:08.791 E/CallTaskDispatcher_12354_12810(12354): enqueue: call type = 7, id = 1  (notificación de otra app)
+  12-07 14:53:11.013 E/CallTaskDispatcher_12354_12810(12354): enqueue: call type = 7, id = 1  (notificación de otra app)
+  12-07 14:53:18.755 E/CallTaskDispatcher_12354_12810(12354): enqueue: call type = 7, id = 1  (notificación de otra app)
+  12-07 14:54:39.906 E/NotifySyncService_12354_12810(12354): getNotificationActions notification actions is null
+  12-07 14:54:39.989 E/CallTaskDispatcher_12354_12810(12354): enqueue: call type = 7, id = 1  (notificación de otra app)
+  [14:54:45 .. 14:55:19: Google Maps actualiza a 14:55:14.606 y 14:55:15.897 -> 0 logs en Mi Fitness y 0 tramas ACL]
+
+Bluetooth ACL (shim::btm, <WATCH_MAC_566C_MASKED>) alrededor de 14:53:01.744 y 14:55:14:
+  12-07 14:52:59.441 ACL sniff -> active (y 14:53:17.739 active -> sniff)
+  12-07 14:53:18.618 ACL sniff -> active (y 14:53:30.342 active -> sniff)
+  12-07 14:53:51.023 ACL sniff -> active (y 14:53:56.280 active -> sniff)
+  12-07 14:54:39.993 ACL sniff -> active (y 14:54:45.302 active -> sniff)
+  (Último cambio ACL: 14:54:45.302; sin actividad en 14:55:14–14:55:19)
+
+Resultado físico en Redmi Watch 5 Active:
+  No mostró nada de Google Maps; notificaciones de otras aplicaciones sí llegaron normalmente.

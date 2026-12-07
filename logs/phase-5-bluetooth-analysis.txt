@@ -1,0 +1,43 @@
+# Registros filtrados y anonimizados — Fase 5 (Bluetooth)
+# Dispositivo: HONOR X6b (JDY-LX3P) | Android 16 (API 36) | MagicOS 10.0.0
+
+=== DUMPSYS BLUETOOTH ===
+Can't find service: bluetooth (no existe servicio separado; gestión unificada en bluetooth_manager)
+
+=== DUMPSYS BLUETOOTH_MANAGER (filtrado Redmi Watch 5 Active / Mi Fitness) ===
+BluetoothManagerService:
+  enabled: true, state: ON, mEnable: true, mQuietEnable: false
+Bonded devices:
+  <WATCH_MAC_566C_MASKED> [ DUAL ][ 0x280704 ] Redmi Watch 5 Active 566C
+
+Security record (shim::record):
+  <WATCH_MAC_566C_MASKED> BR_EDR cod:2800-7-4 name:"Redmi Watch 5 Active 566C"
+  bredr_linkkey_known:T, bredr_authenticated:T, 16_digit_key_authenticated:T, bredr_encrypted:T
+
+Profile policies & states (<WATCH_MAC_566C_MASKED>):
+  policy: A2DP=-1|A2DP_SINK=-1|HEADSET=100|HID_HOST=100|PAN=-1|PBAP=-1|MAP=-1|LE_AUDIO=-1
+  HeadsetService: mCurrentState: Connected, mConnectionState: 2, mAudioState: 10
+  HidHostService: Selected transport=1 HID connection state=0 HOGP connection state=0
+  BluetoothMapService: mRemoteDevice: null, mState: 0
+  GattService: BluetoothLeScanFilter [ DeviceAddress=<WATCH_MAC_566C_MASKED> ] (ScanMode=LOW_POWER, callbackType=[FIRST_MATCH | LOST])
+
+Active RFCOMM Sockets (Pid 12354 = com.xiaomi.wearable:device):
+  Address: <WATCH_MAC_566C_MASKED>, Uuid: 00001101, IsServer: false, Pid: 12354 (x5 entradas)
+
+Socket Events (RFCOMM SPP):
+  14:05:07.509 <WATCH_MAC_566C_MASKED> STATE_CONNECTING  ROLE_CONNECTION -1 RFCOMM 00001101-0000-1000-8000-00805f9b34fb
+  14:05:07.818 <WATCH_MAC_566C_MASKED> STATE_CONNECTED   ROLE_CONNECTION  2 RFCOMM 00001101-0000-1000-8000-00805f9b34fb
+
+ACL Power mode transitions (<WATCH_MAC_566C_MASKED>, sin desconexiones ni errores):
+  14:29:08.297 sniff[0x02] ==> active[0x00]  |  14:29:13.754 active ==> sniff
+  14:30:24.958 sniff[0x02] ==> active[0x00]  |  14:30:30.469 active ==> sniff
+  14:31:54.566 sniff[0x02] ==> active[0x00]  |  14:32:00.075 active ==> sniff  (correlaciona con CallTaskDispatcher 14:31:54.660 type=18,id=1)
+  14:33:25.386 sniff[0x02] ==> active[0x00]  |  14:33:30.653 active ==> sniff  (correlaciona con CallTaskDispatcher 14:33:25.372 type=7,id=1, +14 ms)
+  14:33:34.968 sniff[0x02] ==> active[0x00]  |  14:33:40.078 active ==> sniff  (correlaciona con CallTaskDispatcher 14:33:34.963 type=7,id=1, +5 ms)
+  14:33:48.048 sniff[0x02] ==> active[0x00]  |  14:33:53.407 active ==> sniff  (correlaciona con CallTaskDispatcher 14:33:48.043 type=7,id=1, +5 ms)
+  14:34:29.284 sniff[0x02] ==> active[0x00]  |  14:34:34.503 active ==> sniff  (correlaciona con CallTaskDispatcher 14:34:29.280 type=7,id=0, +4 ms)
+  14:36:15.853 sniff[0x02] ==> active[0x00]  |  14:36:22.177 active ==> sniff  (correlaciona con CallTaskDispatcher 14:36:15.846 type=7,id=0, +7 ms)
+  14:38:22.264 sniff[0x02] ==> active[0x00]  |  14:38:27.676 active ==> sniff  (correlaciona con CallTaskDispatcher 14:38:22.249 type=7,id=1, +15 ms)
+  14:38:33.174 sniff[0x02] ==> active[0x00]  |  14:38:38.532 active ==> sniff
+  14:39:01.015 sniff[0x02] ==> active[0x00]  |  14:39:06.275 active ==> sniff
+  14:42:13.877 sniff[0x02] ==> active[0x00]  |  14:42:19.339 active ==> sniff

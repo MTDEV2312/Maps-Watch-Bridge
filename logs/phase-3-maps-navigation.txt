@@ -1,0 +1,54 @@
+# Registros filtrados y anonimizados — Fase 3 (Navegación activa de Google Maps)
+# Dispositivo: HONOR X6b (JDY-LX3P) | Android 16 (API 36) | MagicOS 10.0.0
+
+=== SERVICIO EN PRIMER PLANO DE GOOGLE MAPS ===
+pid_maps=15141
+ServiceRecord{... u0 com.google.android.apps.maps/com.google.android.apps.gmm.directions.livetrips.service.LiveTripsService}
+  isForeground=true foregroundId=409913646 types=0x00000008 (LOCATION)
+  foregroundNoti=Notification(flags=ONGOING_EVENT|ONLY_ALERT_ONCE|NO_CLEAR|FOREGROUND_SERVICE|LOCAL_ONLY category=navigation groupKey=xwp vis=PUBLIC)
+
+=== SNAPSHOT T=0s (NotificationRecord Google Maps) ===
+NotificationRecord(pkg=com.google.android.apps.maps user=UserHandle{0} id=409913646 tag=null importance=4 key=0|com.google.android.apps.maps|409913646|null|10145)
+  flags=ONGOING_EVENT|ONLY_ALERT_ONCE|NO_CLEAR|FOREGROUND_SERVICE|LOCAL_ONLY
+  originalFlags=ONGOING_EVENT|ONLY_ALERT_ONCE|FOREGROUND_SERVICE|LOCAL_ONLY
+  pri=2, vis=1 (PUBLIC), category=navigation, groupKey=0|com.google.android.apps.maps|g:xwp
+  contentView=null
+  bigContentView=com.google.android.apps.maps/0x7f0e0113 (29040 bytes): android.widget.RemoteViews
+  headsUpContentView=null
+  when=1796671990863/1796671990863
+  extras:
+    android.title=String [length=19]
+    android.text=String [length=21]
+    android.subText=null
+    android.largeIcon=null
+    android.contains.customView=Boolean (true)
+    android.showWhen=Boolean (true)
+    specialType=String [length=28]
+  mImportance=HIGH (requestedImportance=4, naturalImportance=4, isNoisy=false)
+  mSensitiveContent=false
+  mCreationTimeMs=1796671909173
+  mUpdateTimeMs=1796671990883
+  mIsInterruptive=false
+  mSound=null, mVibration=null
+AggregatedStats (T=0s): numEnqueuedByApp=61, numPostedByApp=3, numUpdatedByApp=58, numRemovedByApp=2, numForegroundService=61, numOngoing=61, numWithTitle=60, numWithText=58, numUndecorateRVs=2
+
+=== SNAPSHOT T=6s (NotificationRecord Google Maps) ===
+NotificationRecord(pkg=com.google.android.apps.maps user=UserHandle{0} id=409913646 tag=null importance=4 key=0|com.google.android.apps.maps|409913646|null|10145)
+  flags=ONGOING_EVENT|ONLY_ALERT_ONCE|NO_CLEAR|FOREGROUND_SERVICE|LOCAL_ONLY
+  when=1796671996322/1796671996322
+  extras:
+    android.title=String [length=19]
+    android.text=String [length=21]
+    android.contains.customView=Boolean (true)
+  mSensitiveContent=false
+  mCreationTimeMs=1796671909173 (sin cambio)
+  mUpdateTimeMs=1796671996337 (+5454 ms)
+AggregatedStats (T=6s): numEnqueuedByApp=62, numPostedByApp=3, numUpdatedByApp=59, numRemovedByApp=2, numForegroundService=62, numOngoing=62, numWithTitle=61, numWithText=59, numUndecorateRVs=2
+
+=== LOGCAT EVENTS ===
+(Sin entradas para notification_enqueue / com.google.android.apps.maps / uid 10145 en logcat -b events)
+
+=== LOGCAT MAIN (Mi Fitness :device pid=12354, extracto NotifySyncService) ===
+12-07 14:27:37.420 E/NotifySyncService_12354_12810(12354): getNotificationActions notification actions is null
+... (repetido en eventos previos)
+12-07 14:33:25.253 E/NotifySyncService_12354_12810(12354): getNotificationActions notification actions is null
